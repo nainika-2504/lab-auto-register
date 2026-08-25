@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Lab Auto Register</title>
+    <link rel="stylesheet" href="popup.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+
+        <div class="header">
+            <h1>Lab Auto Register</h1>
+            <p>Batch patient registration from CSV</p>
+        </div>
+
+        <!-- Settings Panel -->
+        <div class="settings-panel">
+            <div class="setting-row">
+                <label for="setting-lab">Lab Name</label>
+                <input type="text" id="setting-lab" value="Glukem Biocare PVT Limit" placeholder="Lab / Diagnostic name">
+            </div>
+            <div class="setting-row">
+                <label for="setting-contract">Contract</label>
+                <select id="setting-contract">
+                    <option value="L To L - A">L To L - A</option>
+                    <option value="L To L - B">L To L - B</option>
+                    <option value="MRP" selected>MRP</option>
+                    <option value="Platinum Card">Platinum Card</option>
+                </select>
+            </div>
+            <div class="setting-row">
+                <label for="setting-package">Package</label>
+                <input type="text" id="setting-package" value="Glukem Health Checkup" placeholder="Package name">
+            </div>
+            <div class="setting-row">
+                <label for="setting-doctor">Doctor</label>
+                <input type="text" id="setting-doctor" value="Employee Health Checkup" placeholder="Doctor name">
+            </div>
+        </div>
+
+        <!-- CSV Upload Area -->
+        <div class="upload-area" id="upload-area">
+            <input type="file" id="csv-upload" accept=".csv,.txt" />
+            <label for="csv-upload" class="upload-btn">Choose CSV File</label>
+            <div id="file-name" class="file-name">No file chosen</div>
+        </div>
+
+        <!-- OR Divider -->
+        <div class="divider"><span>OR paste data below</span></div>
+
+        <!-- Manual Entry Textarea -->
+        <textarea id="csv-text" class="csv-textarea" placeholder="Name, Age, Gender (one per line)&#10;SAROJANA M, 60, F&#10;RAVI KUMAR, 35, M&#10;PRIYA S, 15, F"></textarea>
+
+        <!-- Patient Preview -->
+        <div id="patient-preview" class="patient-preview" style="display:none;">
+            <div class="preview-header">
+                <span id="patient-count">0 patients</span>
+                <button id="clear-btn" class="clear-btn">Clear</button>
+            </div>
+            <div id="patient-list" class="patient-list"></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <button id="start-btn" class="primary-btn disabled" disabled>
+            <span class="btn-icon">▶</span> Start Registration
+        </button>
+
+        <button id="stop-btn" class="stop-btn" style="display:none;">
+            ■ Stop
+        </button>
+
+        <!-- Status -->
+        <div id="status" class="status"></div>
+
+        <!-- Progress Bar -->
+        <div id="progress-container" class="progress-container" style="display:none;">
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill" style="width:0%"></div>
+            </div>
+            <div id="progress-text" class="progress-text">0 / 0</div>
+        </div>
+
+        <!-- Results Panel -->
+        <div id="results-panel" class="results-panel" style="display:none;">
+            <div class="results-summary-bar">
+                <span class="summary-chip chip-filled" id="chip-filled"></span>
+                <span class="summary-chip chip-missed" id="chip-missed" style="display:none;"></span>
+            </div>
+            <div id="results-list" class="results-list"></div>
+        </div>
+
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
